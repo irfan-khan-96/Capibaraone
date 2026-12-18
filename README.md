@@ -1,6 +1,6 @@
-THIS PROJECT IS DEPRECATED, SWITCH TO BRUCE FW, [HERE](https://github.com/andreock/Bruce) IS MY FORK, OFFICIAL [HERE](https://github.com/pr3y/Bruce)
+> **Capibaraone** is a community continuation of [CapibaraZero](https://github.com/CapibaraZero/fw), which its author deprecated in April 2025 (they recommend [Bruce firmware](https://github.com/pr3y/Bruce)). Development continues from the unreleased `develop/0.6.0` code. Licensed under GPL-3.0, like the original; full commit history and original copyright notices are kept.
 
-# CapibaraZero firmware
+# Capibaraone firmware
 
 <img src="https://github.com/CapibaraZero/.github/blob/main/logo.png?raw=true" width="256" />
 
