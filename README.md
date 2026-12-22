@@ -27,6 +27,13 @@ pio run
 pio run -t upload
 ```
 
+**Windows:** the ESP32 compiler cannot open paths longer than 260 characters. If the build fails with `No such file or directory` for a header that exists (such as `lv_conf_internal.h` or `pins.h`), clone the repo to a short path such as `C:\dev\capibaraone`. If your clone path can't be short, also point PlatformIO's working folder at a short path:
+
+```powershell
+$env:PLATFORMIO_WORKSPACE_DIR = "C:\pio\capibaraone"
+pio run
+```
+
 [You can use the precompiled firmware from releases](https://github.com/CapibaraZero/fw/releases)
 
 ## Status
