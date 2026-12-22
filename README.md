@@ -14,6 +14,16 @@ Most of attacks are separated in repository to isolate them from GUI to make pro
 
 Docs: https://capibarazero.github.io/docs/
 
+## Supported boards
+
+| Board | Status |
+| --- | --- |
+| **LilyGO T-Embed CC1101** | Supported — builds and is the default PlatformIO environment. |
+| ESP32-S3-DevKitC | WIP — does not build. Button navigation was removed in the 0.6.0 GUI rewrite and not yet reimplemented. |
+| Arduino Nano ESP32 | WIP — does not build, same reason. |
+
+`pio run` builds the LilyGO firmware. The WIP environments are kept in `platformio.ini` for whoever reimplements button navigation.
+
 ## Build firmware
 
 To build project just must have PlatformIO installed and a working version of GNU Bison and Flex
