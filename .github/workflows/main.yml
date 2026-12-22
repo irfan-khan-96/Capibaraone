@@ -1,61 +1,60 @@
-# name: Build CapibaraZero firmware
+name: Build firmware
 
-# on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
-# permissions:
-#   contents: write
-  
-# jobs:
-#   build:
-#     runs-on: ubuntu-latest
+permissions:
+  contents: read
 
-#     steps:
-#       - uses: actions/checkout@v3
-#       - uses: actions/cache@v3
-#         with:
-#           path: |
-#             ~/.cache/pip
-#             ~/.platformio/.cache
-#           key: ${{ runner.os }}-pio
-#       - uses: actions/setup-python@v4
-#         with:
-#           python-version: '3.12'
-#       - name: Install PlatformIO Core
-#         run: pip install --upgrade platformio
-#       - name: Prepare Duktape library
-#         run: bash init_libs.sh
-#       - name: Build for all boards
-#         run: pio run
-#       - name: Prepare firmware folder
-#         run: bash prepare_image_all.sh
-#       - name: Upload firmware to artifact
-#         uses: actions/upload-artifact@v4
-#         with:
-#           name: firmware
-#           path: firmware/
-#   release:
-#     runs-on: ubuntu-latest
-#     needs: build
-#     steps:
-#       # - uses: actions/checkout@v4
-#       - uses: actions/checkout@v3
-#         with:
-#           repository: "capibaraZero/Web-Flasher"
-#           ref: 'main'
-#           token:  ${{ secrets.WEB_FLASHER_TOKEN }}
-#       - uses: actions/download-artifact@v4
-#         with:
-#           name: firmware
-#           path: firmware/
-#       - name: setup git config
-#         run: |
-#           git config user.name "GitHub Actions Bot"
-#           git config user.email "<>"
-#       - name: Copy beta firmware
-#         if: startsWith(github.ref, 'refs/heads/develop')
-#         run: bash get_firmware.sh latest_beta
-#       - name: Copy stable firmware
-#         if: startsWith(github.ref, 'refs/heads/main')
-#         run: bash get_firmware.sh latest_stable
-#       - name: Push changes
-#         run: git add public/ && git commit -m "Update firmware to latest" && git push origin main
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: LilyGO T-Embed CC1101
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BOARD: lilygo_t_embed_cc1101
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # Caches the toolchain only. Libraries are fetched fresh on every run, so
+      # a breaking change in a dependency shows up here.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.platformio/packages
+            ~/.platformio/platforms
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+          restore-keys: pio-${{ runner.os }}-
+
+      - name: Install PlatformIO
+        run: pip install platformio==6.2.0
+
+      - name: Prepare Duktape library
+        run: bash init_libs.sh
+
+      - name: Build firmware
+        run: pio run -e "$BOARD"
+
+      - name: Collect firmware images
+        run: |
+          mkdir firmware
+          cp .pio/build/"$BOARD"/{bootloader,partitions,firmware}.bin firmware/
+          cp ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin firmware/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capibaraone-${{ env.BOARD }}-${{ github.sha }}
+          path: firmware/
+          if-no-files-found: error
