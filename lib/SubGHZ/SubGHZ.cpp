@@ -146,14 +146,6 @@ int16_t SubGHZ::get_chip_version() {
 }
 
 void SubGHZ::stop_receive() {
-#ifdef ESP32S3_DEVKITC_BOARD
-  radio.clearDio1Action();
-  radio.clearDio0Action();
-#endif
-#ifdef ARDUINO_NANO_ESP32
-  ESP.restart();  // Dirty hack to reset SX1276. SX1276 when read the packet
-                  // never stops to use SPI even after a radio.sleep()
-#endif
 }
 
 void SubGHZ::set_freq_mod(float freq, float bw, float deviation) {

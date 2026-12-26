@@ -19,10 +19,8 @@
 
 #include "../../include/battery_level.h"
 #include "../../include/pins.h"
-#ifdef LILYGO_T_EMBED_CC1101
 #include "bq27220.h"
 BQ27220 bq;
-#endif
 
 int read_battery_level() {
   int battery_level = 0;

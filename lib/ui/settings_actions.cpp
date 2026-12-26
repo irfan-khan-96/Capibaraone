@@ -60,15 +60,7 @@ void create_psram_widgets() {
 
 void create_board_widget() {
   String board = "";
-#ifdef ESP32S3_DEVKITC_BOARD
-  board = "ESP32-S3 DevKitC";
-#elif ARDUINO_NANO_ESP32
-  board = "Arduino Nano ESP32";
-#elif LILYGO_T_EMBED_CC1101
   board = "LilyGo T-Embed CC1101";
-#else
-  board = "Unknown";
-#endif
   set_var_board(("Board: " + board).c_str());
 }
 

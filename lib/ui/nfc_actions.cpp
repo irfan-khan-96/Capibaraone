@@ -30,10 +30,6 @@ void init_nfc_navigation() {
   sys_code = 0; // Cleanup from previous polling
   if (!nfc_initialized) {
     LOG_INFO("Init NFC Navigation");
-#ifndef LILYGO_T_EMBED_CC1101
-    // Already initialized in setup
-    Wire.begin(PN532_SDA, PN532_SCL);
-#endif
     _nfc_attacks = new NFCAttacks();
     if(!_nfc_attacks->begin()) {
       //gui->show_error_page("Missing PN532");
@@ -144,10 +140,6 @@ extern "C" void action_go_to_nfc_read_emv(lv_event_t *e) {
 
 extern "C" char *get_current_pn532_version() {
   char *version = (char *)malloc(4 * sizeof(char));
-#ifndef LILYGO_T_EMBED_CC1101
-    // Already initialized in setup
-    Wire.begin(PN532_SDA, PN532_SCL);
-#endif
     _nfc_attacks = new NFCAttacks();
     if(_nfc_attacks->begin()) {
       uint32_t nfc_version = _nfc_attacks->get_version();

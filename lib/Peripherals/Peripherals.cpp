@@ -60,22 +60,3 @@ bool Peripherals::common_init_sd(size_t sck, size_t miso, size_t mosi,
 
   return status;
 }
-
-void Peripherals::init_navigation_btn(int pin, void callback(), int input_mode,
-                                      int isr_mode) {
-  pinMode(pin, input_mode);
-  attachInterrupt(pin, callback, isr_mode);
-}
-
-void Peripherals::common_init_navigation(EasyButton *up, EasyButton *down, EasyButton *left, EasyButton *right) {
-#ifdef BTN_NAVIGATION
-  up->begin();
-  up->onPressed(handle_up_button);
-  down->begin();
-  down->onPressed(handle_down_button);
-  left->begin();
-  left->onPressed(handle_left_button);
-  right->begin();
-  right->onPressed(handle_right_button);
-#endif
-}

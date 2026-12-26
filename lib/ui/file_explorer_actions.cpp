@@ -41,9 +41,7 @@ void action_go_to_main_page(lv_event_t *e)
 {
     if(((size_t)e->user_data) == 0) {   // Close HID only in BadUSB
         hid.end();
-        #ifndef ESP32S3_DEVKITC_BOARD
             Serial.begin(115200);
-        #endif
     }
 
     create_screen_main();
@@ -55,9 +53,6 @@ void parse_badusb_file(lv_event_t *e)
     const char *path = (const char *)e->user_data;
     FILE *file = fopen(((String)"/sd/ducky/" + path).c_str(), "r");
     if (!file) {
-    #ifdef ESP32S3_DEVKITC_BOARD
-      LOG_ERROR("Failed to open file");
-    #endif
       return;
     }
     yyin = file;
@@ -131,9 +126,6 @@ extern "C" void action_go_to_filebrowser(lv_event_t *e)
                            }),
             files.end());
     }
-#ifdef ESP32S3_DEVKITC_BOARD
-    Serial.end();
-#endif
 
     create_screen_file_explorer_dinamically(mode, cb);
     loadScreen(SCREEN_ID_FILE_EXPLORER);

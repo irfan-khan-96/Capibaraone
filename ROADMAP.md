@@ -30,9 +30,6 @@ These would need extra hardware and are not planned unless the board changes.
 - [ ] Infrared: finish repeat-signal support.
 - [ ] NFC: verify read/emulate across common tag types.
 - [ ] UI/UX polish: menus, SD file browser, signal management.
-- [ ] Button navigation: reimplement for the ESP32-S3-DevKitC and Arduino Nano
-      ESP32 environments (removed in the 0.6.0 GUI rewrite). Re-enables those
-      boards.
 
 ## Project / housekeeping
 

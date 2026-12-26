@@ -15,16 +15,6 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifdef ESP32S3_DEVKITC_BOARD
-
-#include "boards/esp32_s3_devkitc/pins.h"
-
-#elif ARDUINO_NANO_ESP32
-
-#include "boards/arduino_nano_esp32/pins.h"
-
-#elif LILYGO_T_EMBED_CC1101
 
 #include "boards/lilygo_t_embed_cc1101/pins.h"
 
-#endif

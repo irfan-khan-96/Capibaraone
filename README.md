@@ -10,16 +10,14 @@ an LVGL GUI.
 > but no Capibaraone release has been flashed to a real device. Treat current
 > builds as untested.
 
-## Supported boards
+## Supported board
 
-| Board | Status |
-| --- | --- |
-| **LilyGO T-Embed CC1101** | Supported — builds and is the default PlatformIO environment. |
-| ESP32-S3-DevKitC | WIP — does not build. Button navigation was removed in the 0.6.0 GUI rewrite and not yet reimplemented. |
-| Arduino Nano ESP32 | WIP — does not build, same reason. |
+Capibaraone targets one board: the **LilyGO T-Embed CC1101** (not the Plus
+variant). `pio run` builds its firmware.
 
-`pio run` builds the LilyGO firmware. The WIP environments are kept in
-`platformio.ini` for whoever reimplements button navigation.
+The original project also had ESP32-S3-DevKitC and Arduino Nano ESP32 builds.
+They stopped building after the 0.6.0 GUI rewrite removed button navigation, and
+have been removed here; their code is still in the git history.
 
 ## Build firmware
 

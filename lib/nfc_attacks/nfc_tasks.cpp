@@ -90,11 +90,7 @@ void felica_polling_task(void *pv) {
 
 
   LOG_INFO("Sys code: ");
-#ifdef ARDUINO_NANO_ESP32
-  Serial.println(sys_code, HEX);
-#else
   Serial0.println(sys_code, HEX);
-#endif
 
   create_screen_nfciso18092_ainfo();
   loadScreen(SCREEN_ID_NFCISO18092_AINFO);

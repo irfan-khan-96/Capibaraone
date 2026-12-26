@@ -35,14 +35,8 @@
 
 String fw_md5 = ESP.getSketchMD5(); // Calculate MD5 at startup(save time when loading settings)
 
-#ifdef ARDUINO_NANO_ESP32
-Peripherals_Arduino_Nano_ESP32 peripherals = Peripherals_Arduino_Nano_ESP32();
-#elif ESP32S3_DEVKITC_BOARD
-Peripherals_ESP32S3_DevKitC peripherals = Peripherals_ESP32S3_DevKitC();
-#elif LILYGO_T_EMBED_CC1101
 Peripherals_Lilygo_t_embed_cc1101 peripherals =
     Peripherals_Lilygo_t_embed_cc1101();
-#endif
 
 void setup() {
   SERIAL_DEVICE.begin(115200);
@@ -71,12 +65,10 @@ void setup() {
 
   peripherals.init_sd();
 
-#if defined(BATTERY_MONITOR) || defined(LILYGO_T_EMBED_CC1101)
   // Task size calculated with uxTaskGetStackHighWaterMark
   xTaskCreate(
       battery_monitor_task, "battery_monitor", 1400, NULL,
       tskIDLE_PRIORITY, NULL);
-#endif
 }
 
 void loop() {

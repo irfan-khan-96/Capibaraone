@@ -26,11 +26,7 @@ int captured_requests = 0;
 void captive_portal_callback(AsyncWebServerRequest *request) {
   JsonDocument doc;
   for (size_t i = 0; i < request->args(); i++) {
-#ifndef ESP32S3_DEVKITC_BOARD
     Serial.printf("%s: %s\n", request->argName(i), request->arg(i));
-#else
-    Serial0.printf("%s: %s\n", request->argName(i), request->arg(i));
-#endif
     doc[request->argName(i)] = request->arg(i);
   }
   File creds = open((String) "/captive_portal/" + millis() + ".json", "w");
